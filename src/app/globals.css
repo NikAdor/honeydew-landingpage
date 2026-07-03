@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/*
+  HoneyDew design system
+  - Clean white surfaces, dark-gray text, vibrant green accent (#1f6d1a)
+  - Tokens are exposed to Tailwind v4 via @theme so utilities like
+    `bg-accent`, `text-ink`, `border-line` are available across the app.
+*/
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a; /* slate-900-ish dark gray */
+
+  --accent: #1f6d1a;
+  --accent-hover: #185614;
+  --accent-soft: #eaf5e8;
+
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e5e7eb;
+  --surface: #f8fafc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle radial glow used behind the hero headline. */
+.hero-glow {
+  background:
+    radial-gradient(60% 60% at 50% 0%, rgba(31, 109, 26, 0.1) 0%, transparent 70%);
+}
