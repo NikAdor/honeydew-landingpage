@@ -1,60 +1,705 @@
-@import "tailwindcss";
-
 /*
-  HoneyDew design system
-  - Clean white surfaces, dark-gray text, vibrant green accent (#1f6d1a)
-  - Tokens are exposed to Tailwind v4 via @theme so utilities like
-    `bg-accent`, `text-ink`, `border-line` are available across the app.
+  Marketeam landing page
+  - Full-viewport hero over a fixed background image.
+  - Pure CSS animations: rotating conic-gradient button borders, orbiting
+    avatar circles, entrance transitions.
+  - Inter (body/UI) + Urbanist (display) via next/font variables.
 */
+
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a; /* slate-900-ish dark gray */
-
-  --accent: #1f6d1a;
-  --accent-hover: #185614;
-  --accent-soft: #eaf5e8;
-
-  --ink: #0f172a;
-  --muted: #64748b;
-  --line: #e5e7eb;
-  --surface: #f8fafc;
+  --accent: #5dab42;
+  --accent-light: #b5d98a;
+  --bg-dark: #08301c;
+  --bg-dark-2: #0b3d24;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-soft: var(--accent-soft);
-
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-surface: var(--surface);
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Animatable custom property for the rotating gradient border. */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
-* {
-  border-color: var(--line);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+  background: #0a0a0a;
+  color: #000;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Subtle radial glow used behind the hero headline. */
-.hero-glow {
-  background:
-    radial-gradient(60% 60% at 50% 0%, rgba(31, 109, 26, 0.1) 0%, transparent 70%);
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* App shell                                                          */
+/* ------------------------------------------------------------------ */
+.app {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+/* Full-viewport video layer pinned behind all content. */
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Semi-transparent black overlay to darken the video for readability. */
+.app::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Keep page content stacked above the video and overlay. */
+.app > *:not(.bg-video) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ------------------------------------------------------------------ */
+/* Header                                                             */
+/* ------------------------------------------------------------------ */
+.header {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 24px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: fade-down 0.8s var(--ease-out) both;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  height: 36px;
+  width: auto;
+}
+
+.logo-word {
+  font-family: var(--font-urbanist), ui-sans-serif, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  position: relative;
+  color: #000;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.login-link {
+  position: relative;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.login-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.login-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons: pill + sliding fill + rotating conic-gradient border      */
+/* ------------------------------------------------------------------ */
+.btn-border-wrap {
+  position: relative;
+  display: inline-block;
+  border-radius: 50px;
+}
+
+.btn-border-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50px;
+  padding: 3px;
+  background: conic-gradient(
+    from var(--border-angle),
+    var(--accent),
+    var(--bg-dark-2),
+    var(--accent),
+    var(--bg-dark-2),
+    var(--accent)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: border-rotate 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes border-rotate {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  border-radius: 50px;
+  background: #000;
+  color: #fff;
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateX(-100%);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.btn:hover::after {
+  transform: translateX(0);
+}
+
+.btn-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Larger CTA variant; fill slides in from the right instead. */
+.btn--start {
+  padding: 14px 28px;
+  font-size: 16px;
+  background: var(--bg-dark);
+}
+
+.btn--start::after {
+  transform: translateX(100%);
+}
+
+.btn--start:hover::after {
+  transform: translateX(0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero layout                                                        */
+/* ------------------------------------------------------------------ */
+.hero {
+  flex: 1;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.hero-left {
+  flex: 0 1 600px;
+  padding-top: 40px;
+  animation: fade-up 1s var(--ease-out) both;
+}
+
+.hero-heading {
+  font-family: var(--font-urbanist), ui-sans-serif, sans-serif;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 64px;
+  letter-spacing: -1.5px;
+}
+
+.heading-dark {
+  color: #88db6c;
+}
+
+.heading-light {
+  color: #fff;
+}
+
+.type-cursor {
+  display: inline-block;
+  width: 4px;
+  height: 0.85em;
+  margin-left: 6px;
+  background: var(--accent);
+  vertical-align: baseline;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Start Project CTA — revealed once typing completes. */
+.hero-cta {
+  margin-top: 48px;
+  opacity: 0;
+  animation: fade-up 0.8s var(--ease-out) 3.2s forwards;
+}
+
+/* Collaborative cursor + name badge. */
+.cursor-el {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  margin-left: 290px;
+  margin-top: 40px;
+  opacity: 0;
+  animation: fade-up 0.8s var(--ease-out) 3.6s forwards;
+}
+
+.cursor-badge {
+  background: var(--accent);
+  color: #000;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 20px;
+  margin-top: 14px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero right — orbiting circles visualization                        */
+/* ------------------------------------------------------------------ */
+.hero-right {
+  flex: 0 1 720px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scale-in 1.2s var(--ease-out) 0.3s both;
+}
+
+.circles {
+  position: relative;
+  width: 720px;
+  height: 720px;
+  flex-shrink: 0;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+}
+
+/* 1px gradient ring via padded mask. */
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(150, 214, 110, 0) 0%,
+    rgba(150, 214, 110, 1) 43%,
+    rgba(150, 214, 110, 0) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.orbit-1 {
+  width: 353px;
+  height: 353px;
+  animation: spin-left 30s linear infinite;
+}
+
+.orbit-2 {
+  width: 501px;
+  height: 501px;
+  animation: spin-right 40s linear infinite;
+}
+
+.orbit-3 {
+  width: 649px;
+  height: 649px;
+  animation: spin-right 50s linear infinite;
+}
+
+.orbit-4 {
+  width: 797px;
+  height: 797px;
+  animation: spin-left 60s linear infinite;
+}
+
+@keyframes spin-left {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@keyframes spin-right {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Counter-rotations keep center content and avatars upright. */
+@keyframes cspin-left {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes cspin-right {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.counter-1 {
+  animation: cspin-right 30s linear infinite;
+}
+
+.counter-2 {
+  animation: cspin-left 40s linear infinite;
+}
+
+.counter-3 {
+  animation: cspin-left 50s linear infinite;
+}
+
+.counter-4 {
+  animation: cspin-right 60s linear infinite;
+}
+
+/* Center stat inside the innermost orbit. */
+.orbit-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.orbit-count {
+  font-family: var(--font-urbanist), ui-sans-serif, sans-serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.orbit-count-label {
+  font-family: var(--font-urbanist), ui-sans-serif, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin-top: 4px;
+}
+
+/* Avatars pinned to their orbit at a polar angle/radius. */
+.avatar-pos {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--angle))
+    translateX(var(--radius)) rotate(calc(-1 * var(--angle)));
+}
+
+.avatar-img {
+  object-fit: cover;
+  box-shadow: 0 0 28px var(--glow), 0 0 60px var(--glow);
+  animation: avatar-in 0.8s var(--ease-out) var(--delay) both;
+}
+
+@keyframes avatar-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-180deg);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Entrance animations                                                */
+/* ------------------------------------------------------------------ */
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                         */
+/* ------------------------------------------------------------------ */
+@media (max-width: 1280px) {
+  .circles {
+    transform: scale(0.85);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 40px;
+  }
+
+  .hero-left {
+    flex: none;
+    padding-top: 16px;
+    text-align: center;
+  }
+
+  .hero-heading {
+    font-size: 48px;
+    line-height: 50px;
+    letter-spacing: -1px;
+  }
+
+  .hero-cta {
+    display: flex;
+    justify-content: center;
+  }
+
+  .cursor-el {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .header {
+    padding: 20px 40px;
+  }
+
+  .header-left {
+    gap: 24px;
+  }
+
+  .nav {
+    gap: 18px;
+  }
+
+  .hero-right {
+    flex: none;
+    margin: -60px 0;
+  }
+
+  .circles {
+    transform: scale(0.7);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+
+  .hero-heading {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .hero-right {
+    margin: -140px 0 -120px;
+  }
+
+  .circles {
+    transform: scale(0.5);
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 16px 20px;
+  }
+
+  .hero {
+    padding: 16px 20px;
+  }
+
+  .hero-heading {
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: -0.5px;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .btn--start {
+    padding: 12px 22px;
+    font-size: 14px;
+  }
+
+  .hero-right {
+    margin: -190px 0 -170px;
+  }
+
+  .circles {
+    transform: scale(0.4);
+  }
+}
+
+/* Reduced motion: settle everything into its final state. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

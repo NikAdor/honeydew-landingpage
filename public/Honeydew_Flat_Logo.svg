@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1202.16 1042.22">
+  <!-- Generator: Adobe Illustrator 30.4.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 226)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#linear-gradient2);
+      }
+
+      .st1 {
+        fill: url(#linear-gradient1);
+      }
+
+      .st2 {
+        fill: url(#linear-gradient3);
+      }
+
+      .st3 {
+        fill: url(#linear-gradient5);
+      }
+
+      .st4 {
+        fill: url(#linear-gradient4);
+      }
+
+      .st5 {
+        fill: url(#radial-gradient);
+      }
+
+      .st6 {
+        fill: url(#linear-gradient);
+      }
+
+      .st7 {
+        fill: #fff;
+      }
+
+      .st8 {
+        stroke-width: 24px;
+      }
+
+      .st8, .st9 {
+        fill: none;
+        stroke: #00583c;
+        stroke-linecap: round;
+      }
+
+      .st9 {
+        stroke-width: 16px;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="251.54" y1="1040.85" x2="671.54" y2="640.85" gradientTransform="translate(0 1199.8722) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#78c653"/>
+      <stop offset="1" stop-color="#5eaa44"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient1" x1="13.03" y1="652.63" x2="433.03" y2="242.63" gradientTransform="translate(0 1199.8722) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#007044"/>
+      <stop offset="1" stop-color="#004e32"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient2" x1="743.72" y1="1185.35" x2="993.72" y2="705.35" gradientTransform="translate(0 1199.8722) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a9da57"/>
+      <stop offset="1" stop-color="#458e43"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient3" x1="754.28" y1="1162.56" x2="1164.28" y2="632.56" gradientTransform="translate(0 1199.8722) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9dd74b"/>
+      <stop offset="1" stop-color="#4fad42"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient4" x1="767.14" y1="655.26" x2="1127.14" y2="515.26" gradientTransform="translate(0 1199.8722) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8bc34a"/>
+      <stop offset="1" stop-color="#b8d85c"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient5" x1="479.46" y1="670.59" x2="889.46" y2="210.59" gradientTransform="translate(0 1199.8722) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ddf1a3"/>
+      <stop offset="1" stop-color="#a9cf5c"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient" cx="198.83" cy="1100.6" fx="198.83" fy="1100.6" r=".75" gradientTransform="translate(-39113 220649.1541) scale(200 -200)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f7ffe9"/>
+      <stop offset=".42" stop-color="#9fd34d"/>
+      <stop offset="1" stop-color="#6eaf34"/>
+    </radialGradient>
+  </defs>
+  <g id="logo">
+    <path id="hexagon-top" class="st6" d="M475.62,128.44l211,122v244l-211,122-211-122v-244l211-122Z"/>
+    <path id="hexagon-left" class="st1" d="M239.62,524.44l211,122v244l-211,122-211-122v-244l211-122Z"/>
+    <path id="back-leaf" class="st0" d="M761.91,496.34c-112-138-26-326,222-478,29,198-56,383-222,478Z"/>
+    <path id="front-leaf" class="st2" d="M776.91,533.34c52-209,222-332,405-410-37,260-182,399-405,410Z"/>
+    <path id="small-leaf" class="st4" d="M766.91,617.34c123-94,277-68,373-6-132,89-257,90-373,6Z"/>
+    <path id="main-stem" class="st8" d="M749.91,613.34c43-176,145-323,334-471"/>
+    <path id="small-stem" class="st9" d="M750.91,612.34c95-44,211-47,309-14"/>
+  </g>
+  <path id="hexagon-right" class="st3" d="M692.62,524.44l211,122v244l-211,122-211-122v-244l211-122Z"/>
+  <ellipse class="st7" cx="661.44" cy="560.19" rx="97.23" ry="100.37"/>
+  <circle class="st5" cx="670.39" cy="576.12" r="106.52"/>
+</svg>

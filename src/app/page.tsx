@@ -1,23 +1,19 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Features from "@/components/Features";
-import SocialProof from "@/components/SocialProof";
-import Pricing from "@/components/Pricing";
-import Waitlist from "@/components/Waitlist";
-import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import HeroLeft from "@/components/HeroLeft";
+import Circles from "@/components/Circles";
+import BackgroundVideo from "@/components/BackgroundVideo";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <Features />
-        <SocialProof />
-        <Pricing />
-        <Waitlist />
+    <div className="app">
+      <BackgroundVideo />
+      <Header />
+      <main className="hero">
+        <HeroLeft />
+        <div className="hero-right">
+          <Circles />
+        </div>
       </main>
-      <Footer />
     </div>
   );
 }
